@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>You're offline — English Coach</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #0A0D10;
+    color: #E8EDF2;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .wrap { max-width: 320px; }
+  .icon {
+    width: 56px; height: 56px; margin: 0 auto 20px;
+    border-radius: 16px; background: #12161C;
+    display: flex; align-items: center; justify-content: center;
+  }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  p { font-size: 14px; color: #7C8A99; line-height: 1.5; margin: 0 0 20px; }
+  button {
+    background: #2FA8FF; color: white; border: none;
+    border-radius: 12px; padding: 12px 20px; font-size: 14px;
+    font-weight: 500; -webkit-tap-highlight-color: transparent;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2FA8FF" stroke-width="2">
+        <path d="M12 20h.01M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 14 0M2 9.5a15 15 0 0 1 20 0" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>You're offline</h1>
+    <p>English Coach needs a connection to talk with your coach. Your streak and progress are saved — reconnect to keep going.</p>
+    <button onclick="location.reload()">Try again</button>
+  </div>
+</body>
+</html>
