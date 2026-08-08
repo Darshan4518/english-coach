@@ -32,8 +32,8 @@ const PALETTE = {
 function Person({ x, y, color }: { x: number; y: number; color: string }) {
   return (
     <g>
-      <circle cx={x} cy={y} r="16" fill={color} />
-      <rect x={x - 18} y={y + 14} width="36" height="45" rx="10" fill={color} />
+      <circle cx={String(x)} cy={String(y)} r="16" fill={color} />
+      <rect x={String(x - 18)} y={String(y + 14)} width="36" height="45" rx="10" fill={color} />
     </g>
   );
 }
@@ -57,9 +57,9 @@ export function PictureSceneSvg({ id }: { id: string }) {
           <ellipse cx="200" cy="190" rx="120" ry="35" fill="#2A313B" />
           <rect x="175" y="163" width="50" height="30" rx="3" fill={PALETTE.muted} />
           <rect x="180" y="167" width="40" height="20" fill={PALETTE.accent} />
-          <Person x="115" y="150" color={PALETTE.warn} />
-          <Person x="200" y="140" color={PALETTE.accent} />
-          <Person x="285" y="150" color={PALETTE.up} />
+          <Person x={115} y={150} color={PALETTE.warn} />
+          <Person x={200} y={140} color={PALETTE.accent} />
+          <Person x={285} y={150} color={PALETTE.up} />
         </svg>
       );
 
@@ -143,8 +143,8 @@ export function PictureSceneSvg({ id }: { id: string }) {
           <rect x="60" y="182" width="70" height="10" fill="#1E7DBF" />
           <rect x="160" y="150" width="70" height="35" rx="6" fill={PALETTE.accent} />
           <rect x="160" y="182" width="70" height="10" fill="#1E7DBF" />
-          <Person x="95" y="140" color={PALETTE.warn} />
-          <Person x="195" y="140" color={PALETTE.up} />
+          <Person x={95} y={140} color={PALETTE.warn} />
+          <Person x={195} y={140} color={PALETTE.up} />
           <rect x="220" y="175" width="26" height="34" rx="4" fill={PALETTE.down} />
           <rect x="228" y="168" width="10" height="10" fill={PALETTE.muted} />
         </svg>
@@ -169,7 +169,7 @@ export function PictureSceneSvg({ id }: { id: string }) {
           <rect x="200" y="140" width="20" height="8" fill={PALETTE.muted} />
           <rect x="330" y="150" width="60" height="60" fill="#2A313B" />
           <rect x="330" y="150" width="60" height="10" fill={PALETTE.accent} />
-          <Person x="360" y="130" color={PALETTE.up} />
+          <Person x={360} y={130} color={PALETTE.up} />
         </svg>
       );
   }
