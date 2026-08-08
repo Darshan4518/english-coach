@@ -51,52 +51,40 @@ export async function recordTurn(
         resolved: false,
       });
     }
-    progress = await DailyProgress.findOneAndUpdate(
-      { userId, date },
-      { $inc: { mistakesCorrected: 1 } },
-      { new: true }
-    );
-  }
+      progress = (await DailyProgress.findOneAndUpdate(
+        { userId, date },
+        { $inc: { mistakesCorrected: 1 } },
+        { new: true }
+      )) ?? progress;
+    }
 
-  if (parsed.vocab.length) {
-    let newWords = 0;
-    for (const v of parsed.vocab) {
-      const exists = await VocabWord.findOne({ userId, word: v.word });
-      if (!exists) {
-        await VocabWord.create({
-          userId,
-          word: v.word,
-          meaning: v.meaning,
-          category: "general",
-          source: "chat",
-          timesReviewed: 0,
-        });
-        newWords += 1;
+    if (parsed.vocab.length) {
+      let newWords = 0;
+      for (const v of parsed.vocab) {
+        const exists = await VocabWord.findOne({ userId, word: v.word });
+        if (!exists) {
+          await VocabWord.create({
+            userId,
+            word: v.word,
+            meaning: v.meaning,
+            category: "general",
+            source: "chat",
+            timesReviewed: 0,
+          });
+          newWords += 1;
+        }
+      }
+      if (newWords > 0) {
+        progress = (await DailyProgress.findOneAndUpdate(
+          { userId, date },
+          { $inc: { newWordsLearned: newWords } },
+          { new: true }
+        )) ?? progress;
       }
     }
-    if (newWords > 0) {
-      progress = await DailyProgress.findOneAndUpdate(
-        { userId, date },
-        { $inc: { newWordsLearned: newWords } },
-        { new: true }
-      );
-    }
-  }
 
-  if (typeof parsed.confidenceScore === "number" && progress) {
-    const prevAvg = progress.averageConfidenceScore || 0;
-    const prevCount = progress.messagesExchanged - 1;
-    const newAvg =
-      prevCount > 0
-        ? (prevAvg * prevCount + parsed.confidenceScore) / (prevCount + 1)
-        : parsed.confidenceScore;
-    await DailyProgress.updateOne(
-      { userId, date },
-      { $set: { averageConfidenceScore: Math.round(newAvg) } }
-    );
-  }
-
-  await updateStreak(userId, date);
+    // update user's streak for today
+    await updateStreak(userId, date);
 }
 
 async function updateStreak(userId: string, date: string): Promise<void> {
